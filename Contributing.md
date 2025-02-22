@@ -1,0 +1,1 @@
+- The `Makefile` and `project.mk` should not be edited directly; instead, they are generated from their documentation, which lives [on the `doc` branch](https://github.com/ISSOtm/gb-starter-kit/tree/doc).
