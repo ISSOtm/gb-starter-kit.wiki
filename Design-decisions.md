@@ -1,5 +1,12 @@
 This page catalogues some design decisions made while writing gb-starter-kit, and the rationale behind them.
 
+## `-P` (or the lack thereof)
+
+[The `-P` flag] could have been used instead of a `INCLUDE "defines.asm"` at the top of each source file.
+However, this was deemed too obscure/“magical” to be included in a newbie-friendly project template.
+
+While it will not be included in gb-starter-kit for that reason, if you feel like you understand `-P` and are comfortable with it, by all means: go ahead and use it!
+
 ## Shadow registers
 
 Why write to some variables instead of writing to hardware registers directly?
@@ -23,7 +30,11 @@ It does take a little getting used to, but I think the pros outweigh that con.
 
 ## Doc comments
 
-TODO
+Functions are documented using a style some might find peculiar.
+It is reminiscent of Javadoc, but not really intended to be parsed by tools.
+
+Instead, I find that such a style helps the eye latch onto that information; when calling a function whose purpose I already remember, I tend to only need a refresher on the parameters, not the whole API.
+Being able to hone in on the `@param`s helps get that done more quickly, instead of having to parse the entire doc comment.
 
 ## `align 16`
 
@@ -54,12 +65,9 @@ Memset:: org $10
 
 (Though, keep in mind that this `org` does not create a new section, like it does with many other assemblers.)
 
-## `-P` (or the lack thereof)
+## VBlank wait
 
-[The `-P` flag] could have been used instead of a `INCLUDE "defines.asm"` at the top of each source file.
-However, this was deemed too obscure/“magical” to be included in a newbie-friendly project template.
-
-While it will not be included in gb-starter-kit for that reason, if you feel like you understand `-P` and are comfortable with it, by all means: go ahead and use it!
+https://gist.github.com/ISSOtm/7a7a082fb2d73b5e7c645e62571b352d#file-wait_vblank-asm-L12
 
 [tearing]: http://en.wikipedia.org/wiki/Screen_tearing
 [parallax scrolling]: http://en.wikipedia.org/wiki/Parallax_scrolling
