@@ -67,7 +67,9 @@ Memset:: org $10
 
 ## VBlank wait
 
-https://gist.github.com/ISSOtm/7a7a082fb2d73b5e7c645e62571b352d#file-wait_vblank-asm-L12
+The design of `WaitVBlank` may seem over-engineered, but it actually fixes an edge case where a VBlank can end up being missed if CPU usage is almost exactly 100%.
+
+[A more detailed explanation](https://gist.github.com/ISSOtm/7a7a082fb2d73b5e7c645e62571b352d#file-wait_vblank-asm-L12) is available for the curious.
 
 [tearing]: http://en.wikipedia.org/wiki/Screen_tearing
 [parallax scrolling]: http://en.wikipedia.org/wiki/Parallax_scrolling
