@@ -1,5 +1,6 @@
-Welcome to the gb-starter-kit wiki!
+*Welcome to the gb-starter-kit wiki!*
 
-You may be interested in [help setting this up](Setting-up).
+Don't know where to start?
+👉️ [Setting up this project](Setting-up).
 
-Otherwise, feel free to browse the sidebar!
+Feel free to consult the sidebar for other interesting pages!

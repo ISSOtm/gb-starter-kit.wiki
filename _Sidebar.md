@@ -5,5 +5,7 @@
 
 ## Internals
 
+- [Crash handler](Crash-handler)
+- [Design decisions](Design-decisions)
 - [Detailed build system breakdown](https://eldred.fr/gb-starter-kit/build-system.pdf)
 - [Contributing](Contributing)
