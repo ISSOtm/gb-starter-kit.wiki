@@ -104,9 +104,30 @@ For example, I currently prefer [Redo] as a build system (but fewer people are f
 So feel free to throw out the Makefile, and replace it with a build system you're more comfortable with!
 (Heck, if you manage to make dependency discovery work with CMake, I'd love to see that 👀)
 
+### `-MG`
+
+One can point out that the [pret] disassemblies do not rely on RGBASM's [`-MG`] flag, instead on their own [`scan_includes`] script.
+This avoids having to build the same file(s) over and over; so why not do the same?
+
+The problem is that `scan_includes` is somewhat dumb due to its nature, and, for example, doesn't know about macros.
+Thus, it's not suitable for this:
+
+```asm
+MACRO inc_character_portrait
+    INCBIN "assets/characters/portrait.2bpp"
+ENDM
+    inc_character_portrait Marina
+    inc_character_portrait Steve
+```
+
+This is fine for the pret projects because they've chosen not to do this kind of macro, but I do not feel comfortable making the same decision for the users of gb-starter-kit&mdash;especially because the error messages would not make it obvious to a newbie *which* kinds of dependencies are okay, and which aren't; much less *why*.
+
 [tearing]: http://en.wikipedia.org/wiki/Screen_tearing
 [parallax scrolling]: http://en.wikipedia.org/wiki/Parallax_scrolling
 [The `-P` flag]: http://rgbds.gbdev.io/docs/rgbasm.1#P
 [huge dependency lists]: http://github.com/gbdev/rgbds/blob/8cf6c5423a032aebbdc6ef49cb129524412a0e4e/Makefile#L52-L110
 [Redo]: http://redo.rtfd.io
 [Ninja]: http://ninja-build.org
+[pret]: http://github.com/pret
+[`-MG`]: http://rgbds.gbdev.io/docs/rgbasm.1#MG
+[`scan_includes`]: http://github.com/pret/pokecrystal/blob/f480cb9e247a63e95aa353daef3ecd44fd526659/tools/scan_includes.c
