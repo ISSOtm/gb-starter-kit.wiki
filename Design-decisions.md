@@ -2,7 +2,7 @@ This page catalogues some design decisions made while writing gb-starter-kit, an
 
 ## `-P` (or the lack thereof)
 
-[The `-P` flag] could have been used instead of a `INCLUDE "defines.asm"` at the top of each source file.
+[The `-P` flag] could have been used instead of a `INCLUDE "defines.inc"` at the top of each source file.
 However, this was deemed too obscure/“magical” to be included in a newbie-friendly project template.
 
 While it will not be included in gb-starter-kit for that reason, if you feel like you understand `-P` and are comfortable with it, by all means: go ahead and use it!
@@ -56,7 +56,9 @@ Putting it another way: I prefer putting related information on the same line wh
 If you prefer some alternative syntax, you can do so via the power of `EQUS`:
 
 ```asm
-def org EQUS "align 16,"
+MACRO org
+    align 16, \#
+ENDM
 
 ; ...
 
@@ -67,10 +69,44 @@ Memset:: org $10
 
 ## VBlank wait
 
-The design of `WaitVBlank` may seem over-engineered, but it actually fixes an edge case where a VBlank can end up being missed if CPU usage is almost exactly 100%.
+The design of `WaitVBlank` may seem over-engineered, but it actually fixes an edge case where a VBlank can end up being missed if CPU usage is almost exactly 100%, or an interrupt fires with unfortunate timing.
 
 [A more detailed explanation](https://gist.github.com/ISSOtm/7a7a082fb2d73b5e7c645e62571b352d#file-wait_vblank-asm-L12) is available for the curious.
+
+## Automatic dependency discovery
+
+This is the most core part of gb-starter-kit (and its sister project, gb-boilerplate).
+It may also be controversial, because not only is it fairly involved, it is also somewhat fragile (triggering bugs in several versions of Make) and slow (needing to assemble each input file multiple times).
+
+However, consider the alternatives:
+
+- **Declaring the dependencies manually**
+  
+  This requires keeping track of dependencies in two places: where they're needed, and in the Makefile.
+  While this generally works well when *adding* dependencies (because the build breaks otherwise), it's awfully easy to forget *removing* dependencies, especially since build artifacts tend to stick around&mdash;it has happened several times that the build breaks on someone else's machine because the committer's still had some file left over in `assets/`!
+
+  It also means [huge dependency lists] cluttering the Makefile, hindering its readability.
+
+- **Not declaring dependencies at all**
+
+  > Reject Makefile  
+  > Go back to shell script
+
+  This is appealing due to its apparent simplicity, but it turns out that Make does a *lot* of heavy lifting: computing the dependency graph, instantiating pattern rules, coordinating parallel builds...
+
+  Using bespoke shell scripts means you have to reinvent those wheels (I can assure you that you'll miss them; I have tried!), and ultimately that's *more* work.
+
+  Plus it's eventually subject to the same downsides as the previous point.
+
+This is not to say that Make is perfect, even for its purpose.
+For example, I currently prefer [Redo] as a build system (but fewer people are familiar with it, so I'm hesitant to switch gb-starter-kit over to it), or [Ninja] (but it can't do dependency discovery).
+
+So feel free to throw out the Makefile, and replace it with a build system you're more comfortable with!
+(Heck, if you manage to make dependency discovery work with CMake, I'd love to see that 👀)
 
 [tearing]: http://en.wikipedia.org/wiki/Screen_tearing
 [parallax scrolling]: http://en.wikipedia.org/wiki/Parallax_scrolling
 [The `-P` flag]: http://rgbds.gbdev.io/docs/rgbasm.1#P
+[huge dependency lists]: http://github.com/gbdev/rgbds/blob/8cf6c5423a032aebbdc6ef49cb129524412a0e4e/Makefile#L52-L110
+[Redo]: http://redo.rtfd.io
+[Ninja]: http://ninja-build.org
