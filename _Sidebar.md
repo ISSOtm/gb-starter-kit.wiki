@@ -2,6 +2,13 @@
 
 1. [Setting up](Setting-up)
 2. [How to use](How-to-use)
+3. [Features](Features)
+   - [Constants](Constants)
+   - [Randomness (RNG)](Random-Number-Generation-(RNG))
+   - [ROM bank numbers](ROM-bank-numbers)
+   - [Shadow registers](Shadow-registers)
+   - [Provided routines](Provided-routines)
+   - [VBlank handler](VBlank-handler)
 
 ## Internals
 
