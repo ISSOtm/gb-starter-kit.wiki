@@ -9,7 +9,7 @@
 
 ## Building
 
-Simply open you favorite command prompt / terminal, place yourself in the directory the Makefile is located in, and run the command `make`.
+Open you favorite command prompt / terminal, place yourself in the directory the Makefile is located in, and run the command `make`.
 This should create the output in the `bin` directory.
 
 Pass the `-s` flag to `make` if it spews too much output for your tastes.
