@@ -35,7 +35,7 @@ Intro::
 	; ...
 
 	; Skip the rest of the intro if either A or Start is pressed.
-	ldh a, [hPressedButtons]
+	ldh a, [hPressedKeys]
 	and PADF_A | PADF_START
 	jr z, .loop
 
