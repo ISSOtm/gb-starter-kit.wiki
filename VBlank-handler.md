@@ -5,7 +5,12 @@ It is used to provide “services” to the rest of the game: for example, it's 
 It also polls the joypad for input (and thus, updates `hHeldButtons` and `hPressedButtons`); to avoid oddities (buffered inputs...), it's recommended **to never turn the LCD off**.
 Use `LCDMemcpy`, `LCDMemset`(`Small`), and `wait_vram` to access memory with the LCD kept on.
 
-**Please note:** you must call WaitVBlank periodically in your game loop for the handler to function correctly (use *rst* rather than *call* to save an extra clock cycle, see [CPU Instruction documentation](https://rgbds.gbdev.io/docs/v0.9.4/gbz80.7#RST_vec)). This will put the Game Boy in low power mode (see [halt](https://rgbds.gbdev.io/docs/v0.9.4/gbz80.7#HALT)) until the VBlank interrupt occurs. 
+> [!NOTE]
+> The VBlank handler tries to detect when your game is lagging, and **skips some steps** if so.
+> For example, it does not update the joypad variables, so that they remain constant throughout your game loop.
+>
+> To signal to the VBlank handler that your updates are done, call the `WaitVBlank` function (*you can use [the `rst` instruction](https://rgbds.gbdev.io/docs/v0.9.4/gbz80.7#RST_vec) for a slight size and speed improvement*).
+> This will additionally put the CPU in [low-power mode](https://gbdev.io/pandocs/Reducing_Power_Consumption) until the VBlank interrupt occurs.
 
 ## Good additions
 
