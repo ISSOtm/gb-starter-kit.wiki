@@ -1,6 +1,6 @@
 ## Basic memory manipulation
 
-Routines for copying and clearing a range of memory are provided, called `Memcpy` and `Memset` respectively. (*These names are taken from the C programming language.*)
+Routines for copying and filling a range of memory are provided, called `Memcpy` and `Memset` respectively. (*These names are taken from the C programming language.*)
 
 There are a couple variants of these functions:
 
