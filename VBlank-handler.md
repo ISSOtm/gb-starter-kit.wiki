@@ -7,7 +7,7 @@ Use `LCDMemcpy`, `LCDMemset`(`Small`), and `wait_vram` to access memory with the
 
 > [!NOTE]
 > The VBlank handler tries to detect when your game is lagging, and **skips some steps** if so.
-> For example, it does not update the joypad variables, so that they remain constant throughout your game loop.
+> For example, it does not update the joypad variables in order to avoid them changing in the middle of the game loop.
 >
 > To signal to the VBlank handler that your updates are done, call the `WaitVBlank` function (*you can use [the `rst` instruction](https://rgbds.gbdev.io/docs/v0.9.4/gbz80.7#RST_vec) for a slight size and speed improvement*).
 > This will additionally put the CPU in [low-power mode](https://gbdev.io/pandocs/Reducing_Power_Consumption) until the VBlank interrupt occurs.
