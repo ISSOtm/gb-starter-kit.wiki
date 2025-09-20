@@ -9,6 +9,8 @@
    - [Shadow registers](Shadow-registers)
    - [Provided routines](Provided-routines)
    - [VBlank handler](VBlank-handler)
+4. [Tutorials](Tutorials)
+   - [Polling buttons]
 
 ## Internals
 
