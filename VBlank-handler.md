@@ -14,6 +14,6 @@ Use `LCDMemcpy`, `LCDMemset`(`Small`), and `wait_vram` to access memory with the
 
 ## Good additions
 
-gb-starter-kit does not come with [a sound driver](https://github.com/ISSOtm/fortISSimO/wiki/Drivers-comparison), but it is generally a good idea to update whatever sound driver you pick in the VBlank handler.
+gb-starter-kit does not come with [a sound driver](https://codeberg.org/ISSOtm/fortISSimO/wiki/Drivers-comparison), but it is generally a good idea to update whatever sound driver you pick in the VBlank handler.
 
 Preferably, do so after the `ei` mark, so that other interrupts can still fire while the sound driver is performing its updates.
