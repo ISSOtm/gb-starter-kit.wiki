@@ -10,7 +10,7 @@
    - [Provided routines](Provided-routines)
    - [VBlank handler](VBlank-handler)
 4. [Tutorials](Tutorials)
-   - [Polling buttons](Polling-Buttons)
+   - [Polling buttons](Polling-buttons)
 
 ## Internals
 
