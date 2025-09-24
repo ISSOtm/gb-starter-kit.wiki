@@ -1,1 +1,1 @@
-This is a compilation of tutorials for common tasks in game design.
+# Moved to https://codeberg.org/ISSOtm/gb-starter-kit/wiki/Tutorials
