@@ -2,16 +2,16 @@
 
 There are a couple of options for using this repository.
 
-- **Using GitHub's “template” functionality**:
-  You can [create a new repo with this one as a template](https://github.com/new?template_name=gb-starter-kit&template_owner=ISSOtm).
+- **Using Codeberg's “template” functionality**:
+  You can [create a new repo with this one as a template](https://codeberg.org/repo/create?template_id=801745).
   Just follow that link!
-  (Or click the green button at the top-right of [the “Code” page](https://github.com/ISSOtm/gb-starter-kit).)
+  (Or click the blue Use Template button at the top of [the “Code” page](https://codeberg.org/ISSOtm/gb-starter-kit).)
 - **Cloning**:
-  This is especially useful if you want to host your project on other platforms, such as [Codeberg] or [SourceHut].
+  This is especially useful if you want to host your project on other platforms, such as [GitHub] or [SourceHut].
   It requires a little caution, since this repository uses [submodules].
-  1. [Clone the repo] as usual, **passing the `--recursive` flag** (e.g. `git clone https://github.com/ISSOtm/gb-starter-kit --recursive`).
+  1. [Clone the repo] as usual, **passing the `--recursive` flag** (e.g. `git clone https://codeberg.org/ISSOtm/gb-starter-kit.git --recursive`).
   2. If you forgot to pass `--recursive` to `git clone`, you can run `git submodule update --init` at any time from within the repo.
-- Do not use GitHub's “download ZIP” functionality&mdash;it will leave several directories, like `include/hardware.inc`, empty (unless you feel like filling them in manually).
+- Do not use Codeberg's “download ZIP” functionality&mdash;it will leave several directories, like `include/hardware.inc`, empty (unless you feel like filling them in manually).
 
 ## Setting up
 
@@ -26,10 +26,10 @@ You will need:
 
 And now, you're ready to check out [how to use the project](How-to-use)!
 
-[Codeberg]: https://codeberg.org
+[GitHub]: https://github.com/
 [SourceHut]: https://sourcehut.org
 [submodules]: http://git-scm.com/docs/gitsubmodules
-[clone the repo]: http://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository
+[clone the repo]: https://docs.codeberg.org/git/clone-commit-via-cli/
 [WSL]: https://learn.microsoft.com/en-us/windows/wsl/install
 [MSYS2]: https://msys2.org
 [Homebrew]: https://brew.sh
