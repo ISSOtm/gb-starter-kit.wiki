@@ -1,4 +1,4 @@
-The starter kit provides two variables defined in [the VBlank handler](https://github.com/ISSOtm/gb-starter-kit/wiki/VBlank-handler) for polling player input: `hHeldKeys` and `hPressedKeys`.
+The starter kit provides two variables defined in [the VBlank handler](VBlank-handler) for polling player input: `hHeldKeys` and `hPressedKeys`.
 `hHeldKeys` represents the keys that are currently down, whereas `hPressedKeys` represents keys that were newly pressed on this frame.
 For example, in the overworld, you'd check the direction keys in `hHeldKeys` so the player moves as long as the button remains held down, but in a menu you'd check them in `hPressedKeys` so that the selection is only changed when the button is pressed.
 
